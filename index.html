@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d1a">
+  <title>SocialVerify — Awareness Lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand-mark">S</div>
+      <div><h1>SocialVerify</h1><p class="muted">Security Awareness Lab</p></div>
+      <span class="status">● DEMO MODE</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">SOCIAL ENGINEERING AWARENESS</p>
+      <h2>Train people to<br><span>spot suspicious links.</span></h2>
+      <p class="muted">Create safe training simulations, measure engagement, and teach better security habits — without collecting credentials or personal information.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">NEW CAMPAIGN</p><h3>Create a simulation</h3></div><span class="step">01 / 02</span></div>
+      <label for="platform">Template</label>
+      <select id="platform">
+        <option>WhatsApp</option><option>Facebook</option><option>TikTok</option>
+        <option>Instagram</option><option>X</option><option>Snapchat</option>
+        <option>Telegram</option><option>Google</option>
+      </select>
+      <button id="createBtn">Generate training link <span>↗</span></button>
+      <div id="result" class="result hidden">
+        <div class="result-label">YOUR TRAINING LINK</div>
+        <a id="linkOut" target="_blank" rel="noopener"></a>
+        <button id="copyBtn" class="secondary">Copy link</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">OVERVIEW</p><h3>Campaign activity</h3></div><button id="refreshBtn" class="tiny secondary">Refresh</button></div>
+      <div class="stats">
+        <div class="stat"><strong id="totalCampaigns">0</strong><span>Campaigns</span></div>
+        <div class="stat"><strong id="totalClicks">0</strong><span>Link opens</span></div>
+        <div class="stat"><strong id="totalDemos">0</strong><span>Demo actions</span></div>
+      </div>
+      <div id="campaigns" class="campaigns"><p class="muted">No campaigns yet. Create your first simulation above.</p></div>
+    </section>
+    <footer>SocialVerify · Privacy-first training · No password collection</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

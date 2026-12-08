@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d1a">
+  <title>Security Awareness Simulation</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="sim-body">
+  <main class="sim-card">
+    <div class="shield">✓</div>
+    <p class="eyebrow">SOCIALVERIFY TRAINING SIMULATION</p>
+    <h1 id="headline">You opened a training link.</h1>
+    <p class="muted">This is a safe awareness exercise. No password, email address, phone number, or other personal information has been requested or collected.</p>
+    <div class="lesson">
+      <h2>Pause before you sign in</h2>
+      <ul>
+        <li>Check the full website address.</li>
+        <li>Be cautious of unexpected messages and urgent requests.</li>
+        <li>Open services using their official app or a trusted bookmark.</li>
+        <li>Never share one-time codes or passwords through a link.</li>
+      </ul>
+    </div>
+    <button id="finishBtn">I understand</button>
+    <p id="thanks" class="success hidden">Training complete. Thanks for taking part.</p>
+    <p class="fine">This page is an educational simulation, not an official login page for any platform.</p>
+  </main>
+  <script>
+    const id = location.pathname.split('/').pop();
+    fetch('/api/campaigns/' + encodeURIComponent(id))
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(c => {
+        document.title = c.platform + ' awareness simulation';
+        document.getElementById('headline').textContent = 'A simulated ' + c.platform + ' link was opened.';
+        fetch('/api/events/' + encodeURIComponent(id), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'click' })
+        });
+      })
+      .catch(() => { document.getElementById('headline').textContent = 'Simulation unavailable'; });
+
+    document.getElementById('finishBtn').addEventListener('click', async () => {
+      await fetch('/api/events/' + encodeURIComponent(id), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'demo' })
+      });
+      document.getElementById('thanks').classList.remove('hidden');
+      document.getElementById('finishBtn').disabled = true;
+      document.getElementById('finishBtn').textContent = 'Completed';
+    });
+  </script>
+</body>
+</html>
